@@ -1,0 +1,12 @@
+.gallery-img {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+}
+
+.modal-body img {
+  object-fit: cover;
+}

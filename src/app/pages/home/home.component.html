@@ -1,0 +1,73 @@
+<div class="container mt-5 pt-5">
+
+  <!-- Who You Are -->
+  <section class="text-center my-5">
+    <h1 class="fw-bold">Welcome to Abe Tours & Safaris</h1>
+    <p class="lead text-muted">
+      We are a trusted tour operator based in Zanzibar, offering unforgettable
+      cultural, historical, and adventure experiences across the Spice Island.
+    </p>
+  </section>
+
+  <!-- Top 4 Tours -->
+  <section class="my-5">
+    <h2 class="text-center mb-4">Our Top Tours</h2>
+    <div class="row g-4">
+      <div class="col-md-3" *ngFor="let tour of topTours">
+        <div class="card h-100 shadow-sm">
+          <img [src]="tour.images[0]" class="card-img-top" [alt]="tour.title">
+          <div class="card-body">
+            <h5 class="card-title">{{ tour.title }}</h5>
+            <p class="card-text">{{ tour.description | slice:0:80 }}...</p>
+            <a [routerLink]="['/tours', tour.slug]" class="btn btn-primary">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Tours Button -->
+    <div class="text-center mt-4">
+      <a routerLink="/tours" class="btn btn-outline-primary btn-lg">
+        View All Tours
+      </a>
+    </div>
+  </section>
+
+  <!-- Testimonials Carousel -->
+  <section class="my-5 text-center">
+    <h2>What Our Clients Say</h2>
+    <ngb-carousel *ngIf="testimonials.length"
+     [interval]="3000"
+     [wrap]="true"
+     [keyboard]="true"
+     [pauseOnHover]="true">
+      <ng-template ngbSlide *ngFor="let testimonial of testimonials; let i = index">
+        <div class="d-flex flex-column align-items-center p-4">
+          <p class="fst-italic">"{{ testimonial.message }}"</p>
+          <strong>- {{ testimonial.name }}</strong>
+        </div>
+      </ng-template>
+    </ngb-carousel>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="my-5 text-center">
+    <h2 class="mb-4">Why Choose Abe Tours?</h2>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="p-3 border rounded shadow-sm">✅ Local expert guides</div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 border rounded shadow-sm">✅ Affordable prices</div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 border rounded shadow-sm">✅ Tailored tours for everyone</div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 border rounded shadow-sm">✅ 24/7 customer support</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+

@@ -1,0 +1,142 @@
+<div class="container mt-5 pt-5 about-page">
+
+  <!-- Hero -->
+  <section class="text-center mb-5">
+    <h1 class="fw-bold">About Abe Tours & Safaris</h1>
+    <p class="lead text-muted mt-2">
+      We serve travelers visiting Zanzibar with unique cultural, historical and adventure experiences.
+    </p>
+  </section>
+
+  <!-- Mission / Vision / Values -->
+  <section class="mb-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm rounded-4">
+          <div class="card-body text-center p-4">
+            <h3 class="h5 fw-bold mb-2">Our Mission</h3>
+            <p class="text-muted mb-0">
+              Deliver exceptional Zanzibar experiences that are safe, authentic and enriching.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm rounded-4">
+          <div class="card-body text-center p-4">
+            <h3 class="h5 fw-bold mb-2">Our Vision</h3>
+            <p class="text-muted mb-0">
+              To be East Africa’s leading tour company, recognized for quality, integrity and innovation.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm rounded-4">
+          <div class="card-body text-center p-4">
+            <h3 class="h5 fw-bold mb-2">Our Values</h3>
+            <ul class="list-unstyled text-muted mb-0 small">
+              <li>• Integrity & Accountability</li>
+              <li>• Excellent Customer Service</li>
+              <li>• Respect for Culture & Environment</li>
+              <li>• Innovation & Trust</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="mb-5">
+    <div class="row align-items-center g-4">
+      <div class="col-md-7">
+        <h2 class="h4 fw-bold mb-3">Our Story</h2>
+        <p class="text-muted">
+          Abe Tours was founded to share the beauty of Zanzibar with the world: from the ancient
+          Stone Town, to Jozani Forest with its Red Colobus Monkeys, to the stunning turquoise waters
+          of Safari Blue. We have guided guests from across the globe and built lasting friendships.
+        </p>
+        <div class="timeline mt-4">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>2018</strong> — We started with a few local city tours.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>2020</strong> — Expanded to Safari Blue & Prison Island tours.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>2023</strong> — Upgraded with online bookings & 24/7 WhatsApp support.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="card shadow-sm rounded-4 p-4 text-center">
+          <div class="d-flex justify-content-center gap-3 mb-3 flex-wrap">
+            <span class="badge rounded-pill bg-success">Trusted Local Guides</span>
+            <span class="badge rounded-pill bg-primary">Affordable Prices</span>
+            <span class="badge rounded-pill bg-warning text-dark">Top Rated</span>
+          </div>
+          <p class="small text-muted mb-0">
+            Over 1,500 happy guests have trusted us since our journey began.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="mb-5">
+    <h2 class="h4 fw-bold text-center mb-4">Meet Our Team</h2>
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let member of team">
+        <div class="card team-card h-100 shadow-sm rounded-4 text-center">
+          <div class="p-4">
+            <img [src]="member.photo" [alt]="member.name" class="avatar shadow-sm">
+            <h3 class="mt-3 h5 fw-bold mb-1">{{ member.name }}</h3>
+            <p class="text-success mb-2 small">{{ member.role }}</p>
+            <p class="text-muted small mb-0">{{ member.bio }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="mb-5">
+    <div class="card shadow-sm rounded-4 p-4 newsletter text-center">
+      <h2 class="h5 fw-bold mb-2">Subscribe for Special Offers</h2>
+      <p class="text-muted small mb-3">
+        Get travel tips, promotions and updates directly to your inbox.
+      </p>
+      <!-- Replace with your Mailchimp/Brevo form URL -->
+      <form action="https://YOUR_MAILCHIMP_FORM_URL" method="post"
+            class="d-flex justify-content-center flex-wrap gap-2">
+        <input type="email" name="EMAIL" class="form-control w-auto"
+               placeholder="Enter your email" required>
+        <button type="submit" class="btn btn-success">Subscribe</button>
+      </form>
+      <small class="text-muted d-block mt-2">No spam, unsubscribe anytime.</small>
+    </div>
+  </section>
+</div>
+
+<!-- Floating WhatsApp Button -->
+<a
+  href="https://wa.me/255XXXXXXXXX?text=Hi%20Abe%20Tours!%20I%20need%20help%20with%20a%20booking."
+  class="whatsapp-fab"
+  target="_blank" rel="noopener noreferrer"
+  aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M13.601 2.326A7.854 7.854 0 0 0 8.04.003C3.682.003.173 3.512.173 7.87c0 1.388.364 2.745 1.056 3.94L0 16l4.303-1.2a7.87 7.87 0 0 0 3.727.95h.003c4.358 0 7.867-3.509 7.867-7.867a7.84 7.84 0 0 0-2.299-5.557zM8.033 14.5a6.62 6.62 0 0 1-3.377-.928l-.242-.144-2.553.712.684-2.488-.158-.255a6.633 6.633 0 1 1 5.646 3.103z"/>
+    <path d="M11.604 9.798c-.197-.098-1.164-.575-1.345-.641-.18-.066-.312-.098-.444.098-.131.197-.507.641-.622.773-.115.131-.229.148-.426.049-.197-.098-.832-.306-1.584-.977-.586-.522-.981-1.167-1.096-1.364-.115-.197-.012-.304.086-.402.088-.088.197-.229.295-.344.098-.115.131-.197.197-.328.066-.131.033-.246-.016-.344-.049-.098-.444-1.071-.609-1.466-.16-.384-.324-.331-.444-.337l-.377-.007c-.131 0-.344.049-.525.246s-.689.673-.689 1.64.706 1.904.803 2.036c.098.131 1.387 2.118 3.362 2.967.471.203.839.325 1.125.417.472.15.903.129 1.244.078.379-.057 1.164-.475 1.328-.934.164-.459.164-.853.115-.934-.049-.082-.18-.131-.377-.229z"/>
+  </svg>
+</a>

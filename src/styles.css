@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+/* Make the offcanvas smaller on mobile */
+.offcanvas.offcanvas-end {
+  width: 220px !important; /* unaweza kuweka 200–250px kulingana na unavyopenda */
+  height: auto !important; /* isiwe full height */
+  max-height: 300px; /* unaweza adjust, mfano 250–400px */
+}

@@ -1,0 +1,92 @@
+<div class="container mt-5 pt-4" *ngIf="tour">
+  <h2 class="text-center mb-4">{{ tour.title }}</h2>
+
+  <!-- Image Gallery -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <img #mainImage
+           [src]="tour.images[0]"
+           [alt]="tour.title"
+           class="img-fluid rounded shadow-sm w-100 main-img"
+           (mouseover)="shakeMainImage()"
+           (mouseout)="removeShake()"
+           (click)="shakeMainImage()"
+           (touchstart)="shakeMainImage()">
+    </div>
+    <div class="col-md-4">
+      <div class="row">
+        <div class="col-6 mb-3" *ngFor="let img of tour.images.slice(1)">
+          <img [src]="img"
+               class="img-fluid rounded shadow-sm thumbnail"
+               [alt]="tour.title"
+               (click)="setMainImage(img)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Description & Booking -->
+  <div class="row">
+    <div class="col-md-8">
+      <p>{{ tour.description }}</p>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3">
+        <h4 class="text-success">Price: ${{ tour.price }}</h4>
+        <p class="small text-muted">Per person | Free cancellation</p>
+
+        <div class="d-grid gap-2 mt-2">
+          <!-- Modal trigger -->
+          <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#bookingModal">
+            Book Now
+          </button>
+
+          <!-- WhatsApp Backup -->
+          <a [href]="'https://wa.me/255772816595?text=Hello! I want to book ' + tour.title"
+             target="_blank"
+             class="btn btn-outline-success btn-lg">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <h5 class="mb-3">Book {{ tour.title }}</h5>
+        <form (ngSubmit)="submitBooking()">
+          <div class="mb-2">
+            <input type="text" class="form-control" placeholder="Name" [(ngModel)]="booking.name" name="name" required>
+          </div>
+          <div class="mb-2">
+            <input type="email" class="form-control" placeholder="Email" [(ngModel)]="booking.email" name="email" required>
+          </div>
+          <div class="mb-2">
+            <input type="tel" class="form-control" placeholder="Phone" [(ngModel)]="booking.phone" name="phone" required>
+          </div>
+          <div class="mb-2">
+            <input type="date" class="form-control" [(ngModel)]="booking.date" name="date" required>
+          </div>
+          <div class="mb-2">
+            <input type="number" class="form-control" placeholder="Number of people" [(ngModel)]="booking.people" name="people" min="1" required>
+          </div>
+          <button class="btn btn-success w-100 mt-2" type="submit" data-bs-dismiss="modal">Submit Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "qW4tISFJAJj8SY_R7",
+      });
+   })();
+</script>

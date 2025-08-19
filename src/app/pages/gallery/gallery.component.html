@@ -1,0 +1,19 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4">Gallery</h2>
+  
+  <div class="row g-3">
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let img of images">
+      <img 
+        [src]="img" 
+        class="img-fluid rounded shadow-sm gallery-img" 
+        (click)="openModal(content)" 
+        alt="Gallery image">
+    </div>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <div class="modal-body p-0">
+    <img [src]="images[0]" class="img-fluid w-100" alt="Full Image">
+  </div>
+</ng-template>

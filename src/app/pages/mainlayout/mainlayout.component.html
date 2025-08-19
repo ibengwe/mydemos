@@ -1,0 +1,86 @@
+
+<div class="d-flex flex-column min-vh-100">
+<nav class="navbar bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/home">Abe Tours and Safaris</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Abe Tours</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" data-bs-dismiss="offcanvas">Home</a>
+          </li>
+
+          <!-- ✅ Tours Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Tours
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" routerLink="/stonetown" data-bs-dismiss="offcanvas">Stone Town</a></li>
+              <li><a class="dropdown-item" routerLink="/jozani" data-bs-dismiss="offcanvas">Jozani Forest</a></li>
+              <li><a class="dropdown-item" routerLink="/safariblue" data-bs-dismiss="offcanvas">Safari Blue</a></li>
+              <li><a class="dropdown-item" routerLink="/prisonisland" data-bs-dismiss="offcanvas">Prison Island</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/contact" data-bs-dismiss="offcanvas">Contact</a>
+          </li> 
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/blog" data-bs-dismiss="offcanvas">blog</a>
+          </li> 
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/faq" data-bs-dismiss="offcanvas">faq</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/gallery" data-bs-dismiss="offcanvas">gallery</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/signup" data-bs-dismiss="offcanvas">Signup</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/about" data-bs-dismiss="offcanvas">about us</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/offer" data-bs-dismiss="offcanvas">offer</a>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- 👇 All child routes render here -->
+<main class="flex-grow-1 pt-4">
+  <router-outlet></router-outlet>
+</main>
+
+
+<footer class="bg-dark text-light py-4 mt-5">
+  <div class="container text-center">
+    <p>© {{ currentYear }} Abe Tours & Safaris. All rights reserved.</p>
+    <p>Aliyetengeneza website hii: <strong>Abe Abe</strong></p>
+    <div class="d-flex justify-content-center gap-3 mt-2">
+      <a href="https://wa.me/255XXXXXXXXX" target="_blank" class="btn btn-success btn-sm">WhatsApp</a>
+      <a routerLink="/contact" class="btn btn-outline-light btn-sm">Contact Us</a>
+      <a href="https://www.facebook.com" target="_blank" class="btn btn-outline-light btn-sm">Facebook</a>
+      <a href="https://www.instagram.com" target="_blank" class="btn btn-outline-light btn-sm">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+</div>

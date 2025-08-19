@@ -1,0 +1,20 @@
+<div class="container mt-5 pt-5">
+  <section class="text-center mb-5">
+    <h1 class="fw-bold">Special Offers</h1>
+    <p class="lead text-muted">Discover our discounted tours and exclusive packages in Zanzibar.</p>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let offer of offers">
+      <div class="card h-100 shadow-sm">
+        <img [src]="offer.image" class="card-img-top" [alt]="offer.title">
+        <div class="card-body">
+          <h5 class="card-title">{{ offer.title }}</h5>
+          <p class="card-text">{{ offer.description }}</p>
+          <p class="fw-bold">Price: ${{ offer.price }}</p>
+          <a [routerLink]="['/tours', offer.slug]" class="btn btn-primary">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
